@@ -15,10 +15,11 @@ create table if not exists courses (
     course_id serial primary key ,
     course_name varchar(255) not null  unique ,
     description varchar(255),
-    instructor_id int  references instructors (instructor_id) on update cascade
+    instructor_id int  references instructors (instructor_id) on update cascade on delete cascade
 
 
 );
+
 
 
 create table  student_course (
@@ -26,6 +27,8 @@ create table  student_course (
     course_id int references courses(course_id) on update cascade on delete cascade ,
     primary key (student_id,course_id)
 );
+
+
 
 
 
